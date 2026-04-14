@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cantina Añejo × Straterai — Platform Partnership Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --bg-elev: #0a0a0a;
+    --bg-card: #111113;
+    --border: rgba(238, 238, 240, 0.08);
+    --border-strong: rgba(238, 238, 240, 0.14);
+    --gold: #E8A034;
+    --gold-dim: #C4862A;
+    --text: #EEEEF0;
+    --text-muted: rgba(238, 238, 240, 0.55);
+    --text-soft: rgba(238, 238, 240, 0.75);
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 400;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 80px 48px 120px;
+  }
+  .header {
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 40px;
+    margin-bottom: 64px;
+  }
+  .eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .subtitle {
+    font-size: 20px;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin: 0 0 32px;
+    max-width: 680px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .meta .label {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 11px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .meta .value {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 80px 0 24px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 40px 0 12px;
+    color: var(--gold);
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 32px 0 16px;
+  }
+  p { margin: 0 0 16px; color: var(--text-soft); }
+  p strong { color: var(--text); font-weight: 600; }
+  ul { padding-left: 20px; margin: 0 0 20px; color: var(--text-soft); }
+  ul li { margin-bottom: 8px; }
+  ul li strong { color: var(--text); font-weight: 600; }
+  .lead {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .callout {
+    background: linear-gradient(135deg, rgba(232, 160, 52, 0.08) 0%, rgba(232, 160, 52, 0.02) 100%);
+    border: 1px solid rgba(232, 160, 52, 0.25);
+    border-left: 3px solid var(--gold);
+    padding: 28px 32px;
+    border-radius: 4px;
+    margin: 32px 0;
+  }
+  .callout p { color: var(--text); margin: 0; font-size: 16px; }
+  .callout p + p { margin-top: 14px; }
+  .short-version {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 40px 48px;
+    border-radius: 8px;
+    margin: 32px 0 48px;
+  }
+  .short-version p:last-child { margin-bottom: 0; }
+  .phase-grid {
+    display: grid;
+    gap: 24px;
+    margin: 32px 0;
+  }
+  .phase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 8px;
+  }
+  .phase-card .phase-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .phase-card h3 {
+    margin: 0 0 16px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(232, 160, 52, 0.04);
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td { color: var(--text-soft); }
+  td strong { color: var(--text); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .price { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 24px 0;
+  }
+  .two-col > div {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 8px;
+  }
+  .two-col h4 { margin-top: 0; color: var(--gold); font-size: 12px; }
+  .two-col ul { padding-left: 18px; margin-bottom: 0; }
+  .two-col li { color: var(--text-soft); font-size: 14px; margin-bottom: 6px; }
+  .pricing-summary {
+    background: linear-gradient(135deg, rgba(232, 160, 52, 0.06) 0%, rgba(232, 160, 52, 0.01) 100%);
+    border: 1px solid rgba(232, 160, 52, 0.2);
+    padding: 40px 44px;
+    border-radius: 8px;
+    margin: 32px 0;
+  }
+  .pricing-summary .big-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    color: var(--gold);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .pricing-summary .big-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .signature {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .signature .name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 24px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .signature .title { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .signature .email { font-size: 13px; color: var(--gold); }
+  .tagline {
+    margin-top: 48px;
+    text-align: center;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 18px;
+  }
+  .footer-brand {
+    margin-top: 64px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .footer-brand span { color: var(--gold); }
+  @media (max-width: 720px) {
+    .container { padding: 48px 24px 80px; }
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+    .two-col { grid-template-columns: 1fr; }
+    .signature { grid-template-columns: 1fr; gap: 32px; }
+    .pricing-summary { padding: 28px; }
+    .short-version { padding: 28px; }
+    .meta { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">Platform Partnership Proposal</div>
+    <h1>Cantina Añejo <em>×</em> Straterai</h1>
+    <p class="subtitle">An AI-native operations platform for the flagship — and a new business to sell to every venue in America.</p>
+    <div class="meta">
+      <div>
+        <span class="label">Prepared for</span>
+        <span class="value">Alex Thomas, Erik Zika &amp; Tony Thomas, Owners</span>
+      </div>
+      <div>
+        <span class="label">Prepared by</span>
+        <span class="value">Charlie Stoner &amp; James Finnegan</span>
+      </div>
+      <div>
+        <span class="label">Status</span>
+        <span class="value">Proposal</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>The Short Version</h2>
+  <div class="short-version">
+    <p>We build you an AI-native operations platform. It runs your customer experience — skip-the-line, VIP bookings, memberships, check-ins, merch. It runs your marketing — six AI agents that generate campaigns, design graphics, post to social, send SMS, tune pricing, and re-engage lapsed members.</p>
+    <p>For twelve months, you operate it at the Cantina Añejo flagship and we maintain it. At month twelve (or earlier if you buy it out), <strong>the platform is yours</strong>. You own the IP. You take it to market, sell it to other venues, and keep the margin. We become your dedicated build shop — $3,000–$5,000 per new venue deployment depending on customization, with a tiered fleet retainer that scales with your growth.</p>
+    <p>That's the deal.</p>
+  </div>
+
+  <h2>The Three-Phase Partnership</h2>
+  <div class="phase-grid">
+
+    <div class="phase-card">
+      <div class="phase-label">Phase 1 — Months 1–12</div>
+      <h3>Flagship</h3>
+      <p>We build the platform at Cantina Añejo. You're the first customer, the reference account, and the proving ground. Straterai owns the IP during this period.</p>
+      <ul>
+        <li><strong>Straterai:</strong> Builds, deploys, hosts, maintains, ships updates.</li>
+        <li><strong>Cantina:</strong> Uses the platform at the flagship. Pays the build fee and monthly platform fee.</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-label">Phase 2 — Month 12 or Early Buyout</div>
+      <h3>IP Transfer</h3>
+      <p>The IP transfers to Cantina. You now own a category-defining nightlife operations platform, including:</p>
+      <ul>
+        <li>Full codebase (customer app, admin dashboard, agent system)</li>
+        <li>Brand-neutral platform — not just the Cantina skin</li>
+        <li>All documentation and operational runbooks</li>
+        <li>Right to market, license, resell, or white-label</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-label">Phase 3 — Post-Transfer</div>
+      <h3>Reseller Operation</h3>
+      <p>You go to market. We become your build shop.</p>
+      <ul>
+        <li><strong>Cantina:</strong> Markets, sells, runs discovery, consults, onboards, trains, supports. Sets retail pricing.</li>
+        <li><strong>Straterai:</strong> Builds each venue deployment ($3K–$5K/venue based on customization). Hosts, maintains, and pushes updates across the entire fleet under a tiered retainer.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h2>What Gets Built</h2>
+
+  <h3>The Customer-Facing App</h3>
+  <p>One download. One experience. Everything your members and guests do at Cantina, in their pocket.</p>
+  <ul>
+    <li><strong>Skip the Line</strong> — One-time pass or monthly subscription</li>
+    <li><strong>VIP Tables</strong> — Date, table, bottle selection, deposit, split payment</li>
+    <li><strong>Memberships</strong> — Blanco / Reposado / Añejo / Secret with Apple Wallet passes and QR check-in</li>
+    <li><strong>Merchandise + Add-ons</strong> — Branded merch, event upsells, bottle pre-orders</li>
+    <li><strong>Events Calendar</strong> — Themed nights, gamedays, drops, private events</li>
+    <li><strong>Push Notifications</strong> — Personalized by tier, behavior, and history</li>
+  </ul>
+
+  <h3>The Admin Dashboard</h3>
+  <p>Every agent, every booking, every dollar — one screen.</p>
+  <ul>
+    <li>Live agent activity feed — what every agent did, when, and why</li>
+    <li>Override any agent action before it goes live</li>
+    <li>Revenue analytics across skip-line, VIP, memberships, and merch</li>
+    <li>Member management and segmentation</li>
+    <li>Booking operations, floor map, staff tools</li>
+    <li>Campaign performance and attribution</li>
+  </ul>
+
+  <h3>The Autonomous Marketing Team — Six AI Agents</h3>
+  <table>
+    <thead><tr><th>Agent</th><th>What It Does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Promoter</strong></td><td>Creates events, themed nights, and campaigns from real-world signals — UF gamedays, weather, holidays, sports events, Greek calendar</td></tr>
+      <tr><td><strong>Designer</strong></td><td>Generates branded graphics, flyers, and social-ready assets for every campaign using Cantina's full brand kit</td></tr>
+      <tr><td><strong>Social Manager</strong></td><td>Schedules and posts across Instagram and TikTok with optimized timing, captions, and hashtags</td></tr>
+      <tr><td><strong>Outreach</strong></td><td>Sends targeted push, SMS, and email campaigns to segmented audiences — members, lapsed users, past VIP bookers, gameday crowd</td></tr>
+      <tr><td><strong>Booking Optimizer</strong></td><td>Dynamic pricing, table configs, minimum adjustments — maximizes revenue per night based on demand</td></tr>
+      <tr><td><strong>Loyalty</strong></td><td>Detects at-risk members and runs automated win-back campaigns before they churn</td></tr>
+    </tbody>
+  </table>
+  <p>Every agent runs 24/7. Every agent is auditable. You see what it's about to do, approve it, kill it, or let it run.</p>
+
+  <h3>What the Platform Watches</h3>
+  <ul>
+    <li>UF football, basketball, baseball schedule</li>
+    <li>Gainesville and Greek life event calendars</li>
+    <li>National sports events (Super Bowl, March Madness, UFC)</li>
+    <li>Weather — patio vs. indoor optimization</li>
+    <li>Your own historical performance — what worked, what didn't</li>
+  </ul>
+
+  <h3>Under the Hood</h3>
+  <p>Modern web stack, built for scale, deployed on managed infrastructure. Next.js frontend. Postgres database. Claude for the agent brains. Stripe for payments. Apple Wallet integration. Branded per venue. Cloud-hosted, monitored, backed up. <strong>You don't manage any of this — we do.</strong></p>
+
+  <h2>What This Replaces &amp; Generates at the Flagship</h2>
+
+  <div class="two-col">
+    <div>
+      <h4>What It Replaces</h4>
+      <table style="margin: 0;">
+        <tbody>
+          <tr><td>Graphic designer / Canva</td><td class="price">$500–$2,500/mo</td></tr>
+          <tr><td>Social media manager</td><td class="price">$1,500–$5,000/mo</td></tr>
+          <tr><td>Email/SMS marketing</td><td class="price">$200–$800/mo</td></tr>
+          <tr><td>CRM / loyalty system</td><td class="price">$500–$1,500/mo</td></tr>
+          <tr><td>Dynamic pricing consulting</td><td class="price">$1,000–$3,000/mo</td></tr>
+          <tr><td><strong>Total saved</strong></td><td class="price"><strong>$3,700–$12,800/mo</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>What It Generates</h4>
+      <ul>
+        <li><strong>Skip-the-line</strong> — new recurring revenue stream</li>
+        <li><strong>VIP bookings</strong> — high-margin bookings captured</li>
+        <li><strong>Dynamic pricing</strong> — 8–20% weekend revenue lift</li>
+        <li><strong>AI campaigns</strong> — every event becomes a revenue moment</li>
+        <li><strong>Memberships</strong> — recurring revenue + retention</li>
+        <li><strong>Loyalty</strong> — automated win-back before churn</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Division of Responsibility</h2>
+
+  <h4>Phase 1 — Flagship Period</h4>
+  <table>
+    <thead><tr><th>Straterai</th><th>Cantina</th></tr></thead>
+    <tbody>
+      <tr><td>Builds the platform</td><td>Uses the platform at Cantina Añejo</td></tr>
+      <tr><td>Hosts, monitors, maintains</td><td>Provides product feedback</td></tr>
+      <tr><td>Ships updates and new features</td><td>Pays build fee and monthly fee</td></tr>
+      <tr><td>Handles all technical operations</td><td>Is the reference customer</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Phase 3 — Post-IP Transfer</h4>
+  <table>
+    <thead><tr><th>Straterai</th><th>Cantina</th></tr></thead>
+    <tbody>
+      <tr><td>Builds each new venue deployment</td><td>Markets and sells to new venues</td></tr>
+      <tr><td>Brands, deploys, and hosts each venue</td><td>Runs discovery, consultation, demos</td></tr>
+      <tr><td>Maintains infrastructure across the fleet</td><td>Onboards and trains every new venue</td></tr>
+      <tr><td>Ships platform updates to all venues</td><td>Provides tier-1 support to each venue</td></tr>
+      <tr><td>Absorbs API and hosting costs at agreed fees</td><td>Owns every venue relationship end-to-end</td></tr>
+    </tbody>
+  </table>
+  <p><strong>We never talk to your venues.</strong> Cantina is the brand, the face, and the single point of contact for every customer you close.</p>
+
+  <h2>Timeline</h2>
+  <table>
+    <thead><tr><th>Phase</th><th>Duration</th><th>Milestone</th></tr></thead>
+    <tbody>
+      <tr><td>Discovery</td><td>1–2 weeks</td><td>Architecture finalized, scope locked, kickoff</td></tr>
+      <tr><td>Build: Unified App</td><td>4–6 weeks</td><td>Customer app MVP — skip-line, VIP, memberships</td></tr>
+      <tr><td>Build: Admin + Payments</td><td>2–3 weeks</td><td>Admin dashboard, payment flows, staff tools</td></tr>
+      <tr><td>Build: AI Agent MVP</td><td>2–3 weeks</td><td>Promoter + Social Manager agents live</td></tr>
+      <tr><td>Build: Full Agent Suite</td><td>3–4 weeks</td><td>Designer, Outreach, Booking Optimizer, Loyalty</td></tr>
+      <tr><td>Build: External Signals</td><td>2 weeks</td><td>UF schedule, weather, events, national sports</td></tr>
+      <tr><td>Launch</td><td>1 week</td><td>Production launch, App Store submission, handoff</td></tr>
+      <tr><td><strong>Total</strong></td><td colspan="2"><strong>~15–20 weeks to full platform</strong></td></tr>
+    </tbody>
+  </table>
+  <p>Flagship goes live in waves. You're on the platform and generating revenue well before the full agent suite ships.</p>
+
+  <h2>Pricing — Phase 1 (Flagship)</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Amount</th><th>Terms</th></tr></thead>
+    <tbody>
+      <tr><td>Build fee</td><td class="price">$40,000</td><td>Milestone-paid (40% kickoff / 30% MVP / 30% launch)</td></tr>
+      <tr><td>Monthly platform fee</td><td class="price">$2,500 / month</td><td>12-month minimum, then month-to-month</td></tr>
+      <tr><td>IP transfer at month 12</td><td class="price">$0</td><td>Automatic upon completion of 12-month term</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Early IP Buyout (Optional)</h4>
+  <table>
+    <thead><tr><th>Timing</th><th>Buyout price</th></tr></thead>
+    <tbody>
+      <tr><td>Months 1–6</td><td class="price">$50,000</td></tr>
+      <tr><td>Months 7–11</td><td class="price">$30,000</td></tr>
+      <tr><td>Month 12</td><td class="price">$0 — automatic</td></tr>
+    </tbody>
+  </table>
+
+  <h4>What the $2,500/mo Covers</h4>
+  <ul>
+    <li>Full hosting and infrastructure</li>
+    <li>All AI API costs (Claude, image generation) at flagship usage</li>
+    <li>Priority support and bug fixes</li>
+    <li>All platform updates and new features inherited automatically</li>
+    <li>Reference customer status — your feedback drives the roadmap</li>
+  </ul>
+
+  <h2>Pricing — Phase 3 (Per New Venue)</h2>
+  <p>After the IP transfer, Cantina sells the platform to new venues. Straterai becomes your dedicated build and operations shop.</p>
+
+  <h3>Per-Venue Build Fee</h3>
+  <div class="pricing-summary">
+    <div class="big-label">Per new venue — priced by customization</div>
+    <div class="big-number">$3,000–$5,000</div>
+    <p style="margin: 24px 0 0; color: var(--text-soft);">One-time, paid by Cantina. Due at venue contract signing.</p>
+  </div>
+  <table>
+    <thead><tr><th>Build Tier</th><th>Price</th><th>Typical Venue</th></tr></thead>
+    <tbody>
+      <tr><td>Standard</td><td class="price">$3,000</td><td>Single-location venue, standard branding, standard feature set</td></tr>
+      <tr><td>Enhanced</td><td class="price">$4,000</td><td>Deeper brand customization, bespoke asset libraries, additional integrations</td></tr>
+      <tr><td>Premium</td><td class="price">$5,000</td><td>Multi-location or mega-venue, custom workflows, extensive brand work</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Every build includes:</strong> Custom branding across the full platform, database provisioning and seeding, reference asset ingestion, deployment and domain configuration, delivery of branded platform to Cantina's onboarding team.</p>
+
+  <h3>Tiered Fleet Retainer</h3>
+  <p>Instead of a per-venue monthly fee, Straterai charges a single tiered retainer based on the total size of Cantina's active venue fleet (flagship included). <strong>The more Cantina scales, the cheaper each venue gets to operate.</strong></p>
+  <table>
+    <thead>
+      <tr><th>Tier</th><th>Total Active Venues</th><th>Monthly Retainer</th><th>Per-Venue Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>1–2 (flagship + first client)</td><td class="price">$2,500</td><td>$1,250–$2,500</td></tr>
+      <tr><td>2</td><td>3–5</td><td class="price">$5,000</td><td>$1,000–$1,666</td></tr>
+      <tr><td>3</td><td>6–10</td><td class="price">$8,000</td><td>$800–$1,333</td></tr>
+      <tr><td>4</td><td>11–20</td><td class="price">$13,000</td><td>$650–$1,182</td></tr>
+      <tr><td>5</td><td>21–40</td><td class="price">$20,000</td><td>$500–$952</td></tr>
+      <tr><td>6</td><td>41–75</td><td class="price">$30,000</td><td>$400–$731</td></tr>
+      <tr><td>7</td><td>75+</td><td class="price">Negotiated</td><td>Target &lt;$375</td></tr>
+    </tbody>
+  </table>
+
+  <h4>What the Fleet Retainer Covers</h4>
+  <ul>
+    <li>All hosting and infrastructure across every venue in the fleet</li>
+    <li>All AI API costs (Claude, image generation) at normal platform usage</li>
+    <li>Platform updates pushed to every venue free</li>
+    <li>Tier-2/3 technical support (escalated via Cantina)</li>
+    <li>Monthly operations calls with Cantina leadership</li>
+    <li>Incident response SLA</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Cantina's economics at 10 venues</strong> (midpoint $4K build cost; retail assumption: $12K build + $1,800/mo per venue)</p>
+    <p style="margin-top: 16px;">Per venue Year 1 cost: $13,600 → Retail: $33,600 → <strong style="color: var(--gold);">Margin per venue: $20,000</strong></p>
+    <p>At 10 active venues, Cantina runs a <strong style="color: var(--gold);">~$200,000 / year margin business</strong> on top of the flagship — with zero infrastructure to manage.</p>
+  </div>
+
+  <h2>Terms Summary</h2>
+  <ul>
+    <li><strong>Flagship commitment:</strong> 12-month minimum on the monthly platform fee. Month-to-month after with 60-day cancellation.</li>
+    <li><strong>IP transfer:</strong> Automatic at month 12, conditional on all fees paid in full. Early buyout available at the prices above.</li>
+    <li><strong>Per-venue commitment:</strong> No minimum-term commitment on individual venues. Retainer tier adjusts with fleet size.</li>
+    <li><strong>Tier review cadence:</strong> Retainer tier evaluated quarterly based on rolling 90-day average of active venues.</li>
+    <li><strong>Fair-use ceiling:</strong> Retainer covers normal platform usage. If an individual venue drives 10x average API volume, that overage is billed at cost + 15%.</li>
+    <li><strong>Exclusivity:</strong> During Phase 1, Straterai will not build a competing nightlife platform. Post-transfer, Cantina holds full nightlife exclusivity while partnership is active.</li>
+    <li><strong>Pricing freedom:</strong> Cantina sets retail pricing to end venues. Straterai's fees to Cantina are fixed.</li>
+    <li><strong>Ownership:</strong> Phase 1 — Straterai owns the IP. Phase 2 onward — Cantina owns the IP. Venues get usage rights only.</li>
+    <li><strong>Payment:</strong> Net-15. Flagship build on milestones. Per-venue build fees due at venue contract signing. Monthly fees in arrears.</li>
+    <li><strong>Custom work:</strong> Net-new agents or major venue-specific features scoped separately via SOW. Reference range: $5K–$15K per engagement.</li>
+  </ul>
+
+  <h2>What You Walk Away With</h2>
+  <p class="lead">At month twelve, Cantina owns:</p>
+  <ul>
+    <li>A full-stack nightlife operations platform running at the flagship</li>
+    <li>The IP and all rights to market, license, or resell</li>
+    <li>A dedicated build shop on contract — $3K–$5K per venue + a fleet retainer that gets cheaper per-venue as you scale</li>
+    <li>A proven product with real revenue data, case study material, and a reference customer (you)</li>
+    <li>A new recurring revenue business layered on top of the venue</li>
+  </ul>
+  <p>At ten active venues, Cantina runs a high-margin software business with almost no ongoing technical overhead. The flagship becomes the demo. The platform becomes the product. <strong>Straterai becomes your dev team.</strong></p>
+
+  <h2>Next Steps</h2>
+  <ol style="color: var(--text-soft); padding-left: 20px;">
+    <li>Sign this proposal</li>
+    <li>Kickoff within 2 weeks</li>
+    <li>MVP live at flagship within ~10 weeks</li>
+    <li>Full platform live within 15–20 weeks</li>
+  </ol>
+
+  <div class="signature">
+    <div>
+      <div class="name">Charlie Stoner</div>
+      <div class="title">Founder, Straterai</div>
+      <div class="email">charlie@straterai.com</div>
+    </div>
+    <div>
+      <div class="name">James Finnegan</div>
+      <div class="title">Founder, Straterai</div>
+      <div class="email">james@straterai.com</div>
+    </div>
+  </div>
+
+  <div class="tagline">The fast fish eats the big fish.</div>
+  <div class="footer-brand"><span>Strater</span>ai</div>
+
+</div>
+</body>
+</html>
